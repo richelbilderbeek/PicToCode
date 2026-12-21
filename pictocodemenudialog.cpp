@@ -61,7 +61,7 @@ int ribi::p2c::MenuDialog::ExecuteSpecific(const std::vector<std::string>& argv)
   if (verbose) { std::cout << "Input image file: " << image_file << '\n'; }
 
   //GraphicsLibrary
-  GraphicsLibrary graphics_library;
+  GraphicsLibrary graphics_library = GraphicsLibrary::qt;
   if (std::count(std::begin(argv),std::end(argv),"-t")
     + std::count(std::begin(argv),std::end(argv),"--type") == 0
   )
@@ -86,6 +86,7 @@ int ribi::p2c::MenuDialog::ExecuteSpecific(const std::vector<std::string>& argv)
       else
       {
         std::cout << "Please give the correct name of graphics library, 'nds' or 'qt'" << '\n';
+        return 1;
       }
     }
   }

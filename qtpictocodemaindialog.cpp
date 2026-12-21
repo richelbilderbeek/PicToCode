@@ -75,8 +75,7 @@ void ribi::p2c::QtMainDialog::on_button_select_file_clicked()
     d.setNameFilters(filters);
   }
   d.setFileMode(QFileDialog::ExistingFile);
-  d.exec();
-  if (d.selectedFiles().size()==0) return;
+  if (d.exec() != QDialog::Accepted || d.selectedFiles().empty()) return;
   assert(d.selectedFiles().size()==1);
   const QString filename = d.selectedFiles().operator[](0);
   ui->label_picture->setPixmap(QPixmap(filename));

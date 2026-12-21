@@ -61,10 +61,10 @@ std::vector<std::string> ribi::p2c::MainDialog::ToHeaderFile() const
   switch (m_graphics_library)
   {
     case GraphicsLibrary::nds: return ToNdsHeaderFile();
-    case GraphicsLibrary::qt : return ToQtHeaderFile();
+    case GraphicsLibrary::qt : break;
   }
-  assert(!"Should not get here");
-  throw std::logic_error("Unimplemented GraphicsLibrary");
+  assert(m_graphics_library == GraphicsLibrary::qt);
+  return ToQtHeaderFile();
 }
 
 std::vector<std::string> ribi::p2c::MainDialog::ToImplementationFile() const
@@ -72,10 +72,10 @@ std::vector<std::string> ribi::p2c::MainDialog::ToImplementationFile() const
   switch (m_graphics_library)
   {
     case GraphicsLibrary::nds: return ToNdsImplementationFile();
-    case GraphicsLibrary::qt : return ToQtImplementationFile();
+    case GraphicsLibrary::qt : break;
   }
-  assert(!"Should not get here");
-  throw std::logic_error("Unimplemented GraphicsLibrary");
+  assert(m_graphics_library == GraphicsLibrary::qt);
+  return ToQtImplementationFile();
 }
 
 std::vector<std::string> ribi::p2c::MainDialog::ToNdsHeaderFile() const
